@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>همتا | مبادلهٔ کالا و مهارت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1100px,92%);background:#faf9f4;color:#163f39;font:16px/1.9 Tahoma,Arial,sans-serif}
+header,nav,section,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:21px 0}strong{font-size:26px;margin-left:auto}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #dce3db;border-radius:12px;padding:8px 16px}
+button{cursor:pointer;font-weight:bold;font-size:14px}button:hover{box-shadow:0 0 0 2px #68b7a0}
+.primary,[aria-pressed=true]{background:#126353;color:white;border-color:#126353}
+section{background:#dff0df;border-radius:25px;padding:30px 5% 0;justify-content:space-between;overflow:hidden}
+section div{padding-bottom:32px;width:51%}h1{font-size:clamp(23px,3vw,36px);margin:0}p{margin:5px 0 19px;color:#49635e;font-size:15px}
+input,select,textarea{width:100%;margin:4px 0 14px}#q{margin:0;padding:13px 18px}
+svg{width:43%;align-self:end}
+nav{margin:27px 0 17px}nav button{border-radius:24px;padding:6px 19px}small{margin-right:auto;color:#536861}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+article{background:white;border:1px solid #e2e5dc;border-radius:18px;padding:21px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+i{font-style:normal;font-size:27px;background:#fff0d6;border-radius:14px;width:52px;text-align:center}article:nth-child(even) i{background:#e2f1e9}
+h2{font-size:19px;margin:15px 0 4px}article p{flex:1}article button{background:#eef6ef;border:0;color:#116453}
+footer{text-align:center;padding:24px 0;font-size:14px;color:#526960}
+dialog{border:none;border-radius:22px;width:min(420px,94%);padding:24px;color:inherit}dialog::backdrop{background:#122f2bb0}
+#close{float:left}textarea{resize:vertical}label{display:block}
+@media(max-width:720px){section div{width:100%;padding-bottom:0}svg{width:65%;margin:auto}nav{gap:6px}nav button{font-size:13px;padding:6px 12px}nav small{display:none}header button{padding:7px 10px}}
+</style>
+<header><strong>⇄ همتا</strong><button id="mine">آگهی‌های من</button><button class="primary" id="add">＋ ثبت آگهی</button></header>
+<section><div><h1>چی داری؟ چی لازم داری؟</h1><p>کالا و مهارتت را بدون پول با هم‌محله‌ای‌ها مبادله کن.</p>
+<input type="search" id="q" aria-label="جست‌وجو در عرضه و نیاز" placeholder="جست‌وجو در آگهی‌ها، مثلاً دوچرخه"></div>
+<svg viewBox="0 0 420 215" aria-hidden="true">
+<circle cx="103" cy="73" r="52" fill="#ffca64"/>
+<path fill="#9ccbb3" d="M0 215Q40 99 180 158T420 141V215"/>
+<g stroke="#194d42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ffde9e" d="M67 215V114l61-47 61 47V215"/>
+<path fill="#ed8055" d="M51 118l77-62 77 62h-21l-56-43-56 43Z"/>
+<path fill="#fff5da" d="M219 215V89h126v126"/>
+<path fill="#57ab93" d="M210 89V76h144v13zM245 76V51h21v25"/>
+<path fill="#327565" d="M110 215v-49a18 18 0 0 1 36 0v49M265 215v-49h34v49"/>
+<path fill="#acd9d4" d="M239 108h28v29h-28zM295 108h28v29h-28z"/>
+<path fill="#6fb584" d="M26 181Q4 179 22 119Q39 65 54 136Q68 185 26 181M368 177Q338 168 371 89Q392 65 404 146Q409 184 368 177"/>
+<path fill="none" d="M36 149v64m342-79v79M145 25h75l-12-11m12 30h-61l12 11"/>
+<path fill="#f1a05c" d="M169 215v-39h64v39M196 176h11v18h-11z"/>
+<path fill="#60ac76" d="M201 175q-36-3-32-30 30 1 32 30 0-44 37-41-4 35-37 41"/>
+</g></svg></section>
+<nav><button aria-pressed="true">همه</button><button>کالا</button><button>مهارت</button><small id="count"></small></nav>
+<main></main>
+<footer>نسخهٔ آزمایشی · آگهی‌های نمونه ساختگی‌اند. آگهی‌های شما فقط در همین مرورگر می‌مانند.</footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="بستن">×</button><h2 id="heading"></h2>
+<p>شماره تماس یا نشانی دقیق وارد نکن.</p>
+<form><div id="fields"><label>نوع عرضه<select id="kind"><option>کالا</option><option>مهارت</option></select></label>
+<label>چه چیزی ارائه می‌کنی؟<input id="give" required maxlength="65" pattern=".*\S.*" placeholder="مثلاً یک ساعت آموزش زبان"></label>
+<label>در عوض چه می‌خواهی؟<input id="want" required maxlength="65" pattern=".*\S.*"></label>
+<label>محله یا شیوهٔ مبادله<input id="area" required maxlength="25" pattern=".*\S.*" placeholder="مثلاً آنلاین"></label></div>
+<button class="primary">ذخیره در این مرورگر</button></form>
+<div id="proposal"><textarea rows="4" aria-label="متن پیشنهاد"></textarea><button class="primary" id="copy">کپی پیشنهاد</button><p id="status" role="status"></p></div></dialog>
+<script>
+const $=s=>document.querySelector(s), dialog=$('dialog'), tabs=[...document.querySelectorAll('nav button')]
+const samples=[
+ ['کالا','دو گلدان پتوس','یک جلسه آموزش عکاسی','یوسف‌آباد','🪴'],
+ ['مهارت','تعمیر و تنظیم دوچرخه','یک جعبه ابزار کوچک','نارمک','🚲'],
+ ['کالا','سه جلد رمان فارسی','قهوهٔ آسیاب‌شده','انقلاب','📚'],
+ ['مهارت','یک جلسه آموزش عکاسی','دو گلدان پتوس','یوسف‌آباد','📷'],
+ ['کالا','یک جعبه ابزار کوچک','تعمیر و تنظیم دوچرخه','نارمک','🧰'],
+ ['مهارت','تمرین مکالمهٔ انگلیسی','آموزش مقدماتی اکسل','آنلاین','🎧']]
+const storageKey='hamta.barter.v1'
+let own=[], mine=false, filter=0
+try{own=JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{}
+function save(items){
+ try{localStorage.setItem(storageKey,JSON.stringify(items));own=items;return true}
+ catch{alert('ذخیره ممکن نشد. دسترسی مرورگر به حافظه را بررسی کن.');return false}
+}
+const norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s‌ٔ]/g,'')
+function render(){
+ $('#mine').textContent=mine?'همهٔ آگهی‌ها':'آگهی‌های من'
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===filter))
+ const list=$('main');list.replaceChildren()
+ for(const item of mine?own:own.concat(samples)){
+  const [type,a,b,area,icon]=item
+  if(filter&&type!==tabs[filter].textContent||!norm(item.join(' ')).includes(norm($('#q').value)))continue
+  const card=document.createElement('article')
+  card.innerHTML='<div class="row"><i></i><b></b><small></small></div><h2></h2><p></p><button></button>'
+  const put=(s,v)=>card.querySelector(s).textContent=v
+  put('i',icon);put('b',type);put('small',area);put('h2',a);put('p','در عوض می‌خواهم «'+b+'»')
+  const local=own.includes(item)
+  put('button',local?'حذف آگهی من':'پیشنهاد مبادله ←')
+  card.querySelector('button').onclick=()=>{
+   if(local){if(confirm('این آگهی حذف شود؟')&&save(own.filter(x=>x!==item)))render();return}
+   $('textarea').value='سلام! برای «'+a+'» می‌توانم «'+b+'» پیشنهاد بدهم. چه زمانی برای مبادله مناسب است؟'
+   $('#status').textContent='متن را ویرایش و کپی کن. پیامی ارسال نمی‌شود.'
+   openBox(false)
+  }
+  list.append(card)
+ }
+ $('#count').textContent=list.childElementCount.toLocaleString('fa-IR')+' آگهی'
+ if(!list.childElementCount)list.textContent=mine&&!own.length?'هنوز آگهی نداری. از «ثبت آگهی» شروع کن.':'نتیجه‌ای پیدا نشد. عبارت یا فیلتر را تغییر بده.'
+}
+function openBox(add){
+ $('#heading').textContent=add?'ثبت آگهی':'پیشنهاد مبادله'
+ $('form').hidden=!add;$('#proposal').hidden=add;dialog.showModal()
+}
+function reset(showMine){mine=showMine;filter=0;$('#q').value='';render()}
+$('#mine').onclick=()=>reset(!mine)
+$('#add').onclick=()=>openBox(true)
+$('#close').onclick=()=>dialog.close()
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('textarea').value);$('#status').textContent='متن کپی شد.'}
+ catch{$('textarea').select();$('#status').textContent='متن انتخاب شد. از گزینهٔ کپی دستگاه استفاده کن.'}
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const values=['kind','give','want','area'].map(id=>$('#'+id).value.trim())
+ if(save([[...values,values[0]==='کالا'?'📦':'🛠️'],...own])){
+  e.target.reset();dialog.close();reset(true)
+ }
+}
+$('#q').oninput=render
+tabs.forEach((b,i)=>b.onclick=()=>{filter=i;render()})
+render()
+</script></html>
+
